@@ -10,7 +10,14 @@ When('I log in as {string} with password {string}', async ({ loginPage }, user: 
 });
 
 When('I log in with the default user', async ({ loginPage }) => {
-  await loginPage.login(process.env.SHOP_USER!, process.env.SHOP_PASSWORD!);
+  const user = process.env.SHOP_USER;
+  const password = process.env.SHOP_PASSWORD;
+
+  if (!user || !password) {
+    throw new Error('Set SHOP_USER and SHOP_PASSWORD in the environment or GitHub Actions secrets.');
+  }
+
+  await loginPage.login(user, password);
 });
 
 Then('I should see the greeting {string}', async ({ loginPage }, greeting: string) => {
